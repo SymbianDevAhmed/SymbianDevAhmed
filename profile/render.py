@@ -237,12 +237,13 @@ def project(pid,name,desc,lang,k):
  svg(f'projects-v2-{pid}',f'{name}: {desc}. {lang}. Open repository.',380,114,a,x=sx,y=sy,frame_w=760,frame_h=PROJECT_FRAME_H)
 
 def explore():
- y=407; x=235
- a=rect(x+1,y+5,288,44,T['panel'],9,T['blue'])
- a+=f'<path d="M{x+16} {y+18}h6l3 3h11v15h-20z" fill="none" stroke="{T["blue"]}" stroke-width="1.8" stroke-linejoin="round"/><path d="M{x+16} {y+24}h20" stroke="{T["blue"]}" stroke-width="1.5"/>'
- a+=txt(x+45,y+32,'Explore all repositories',16,T['fg'],700)
- a+=f'<path d="M{x+257} {y+27}h15m-6-6 6 6-6 6" stroke="{T["blue"]}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>'
- svg('projects-v2-explore','Explore all repositories',760,65,a,y=y,frame_h=PROJECT_FRAME_H)
+ # Compact centered CTA with comfortably spaced icon, label and arrow.
+ y=407; x=250
+ a=rect(x+.5,y+7.5,259,39,T['panel'],8,T['blue'])
+ a+=f'<path d="M{x+14} {y+18}h6l3 3h11v14h-20z" fill="none" stroke="{T["blue"]}" stroke-width="1.8" stroke-linejoin="round"/><path d="M{x+14} {y+24}h20" stroke="{T["blue"]}" stroke-width="1.5"/>'
+ a+=txt(x+43,y+32,'Explore all repositories',15,T['fg'],700)
+ a+=f'<path d="M{x+232} {y+27}h14m-6-6 6 6-6 6" stroke="{T["blue"]}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>'
+ svg('projects-v3-explore','Explore all repositories',760,65,a,y=y,frame_h=PROJECT_FRAME_H)
 
 def footer():
  # A compact, actionable closing card rather than decorative slogans.
