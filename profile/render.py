@@ -232,16 +232,15 @@ def languages():
  others=[T['blue'],T['mint'],T['amber'],'#9b86cc','#d8896e','#85aa65']
  for i,(lng,n) in enumerate(items):palette.setdefault(lng,others[i%len(others)])
  order=[x for lng,n in items for x in [lng]*n]
- a+=txt(24,83,'One square = one repository',16,T['muted'])
  for i,lng in enumerate(order):
-  x=24+(i%5)*38;y=98+(i//5)*38
+  x=24+(i%5)*38;y=74+(i//5)*38
   a+=rect(x,y,33,33,palette[lng],4,extra=f'class="rise" style="animation-delay:{i*.10}s"')
  rows=max(3,math.ceil(len(items)/2))
  for i,(lng,n) in enumerate(items):
-  x=270+(i//rows)*245;y=109+(i%rows)*42
+  x=270+(i//rows)*245;y=85+(i%rows)*42
   a+=rect(x,y-13,14,14,palette[lng],2)+txt(x+23,y,lng,17,T['fg'],700)+txt(x+215,y,str(n),19,palette[lng],700,'end',True)
- height=max(225,98+math.ceil(len(order)/5)*38+13,109+(rows-1)*42+29)
- svg('languages-live',language_label(),760,height,a)
+ height=max(201,74+math.ceil(len(order)/5)*38+13,85+(rows-1)*42+29)
+ svg('languages-live-v2',language_label(),760,height,a)
 PROJECTS=[
  ('geardot','GearDot','Windows peripheral battery monitor','Rust • Desktop utility','battery'),
  ('ecommerce','E-Commerce System','Cart, inventory and order processing','Java • OOP • Maven','cart'),
@@ -296,7 +295,7 @@ if __name__=='__main__':
  if stats_only:
   import re
   p=ROOT.parent/'README.md';s=p.read_text()
-  for asset,label in [('stats-live',stat_label()),('activity-live',activity_label()),('languages-live',language_label())]:
+  for asset,label in [('stats-live',stat_label()),('activity-live',activity_label()),('languages-live-v2',language_label())]:
    s,n=re.subn(r'(<img\b[^>]*?alt=")[^"]*("[^>]*?src="profile/cards/'+asset+r'-dark\.svg")',lambda m:m[1]+esc(label)+m[2],s)
    if n!=1:raise ValueError(f'Unexpected README reference for {asset}: {n}')
   p.write_text(s)
