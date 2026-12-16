@@ -3,7 +3,7 @@
 from pathlib import Path
 from collections import Counter, defaultdict
 from datetime import date, timedelta
-import html, json, math
+import html, json, math, sys
 ROOT=Path(__file__).resolve().parent
 OUT=ROOT/'cards'
 OUT.mkdir(exist_ok=True)
@@ -159,34 +159,63 @@ def toolbox():
   x=24+i*240;y=285
   a+=rect(x,y,232,80,T['panel'],7,T['line'])+icon(k,x+100,y+10,4.6,T['amber'])+txt(x+116,y+66,s,14,T['fg'],600,'middle')
  svg('toolbox-v3','Java, Git, GitHub, Jira, Postman, IntelliJ, VS Code, SQL Server, MySQL, C++, C#, Maven. Currently learning Selenium, JUnit, and Python basics.',760,381,a)
+def certificates():
+ a=head('Certifications & training')
+ certs=[
+  ('Functional Testing with Tester Work','Tester Work','29 Oct 2026'),
+  ('Introduction to Software Testing Concepts & Techniques','ITI · Mahara-Tech',''),
+  ('Payment Testing with Tester Work','Tester Work','15 Nov 2026'),
+  ('Know Your Customer (KYC) Testing','Tester Work','15 Nov 2026'),
+  ('AI Initiation','Tester Work','15 Nov 2026'),
+ ]
+ for i,(title,issuer,completed) in enumerate(certs):
+  y=70+i*66
+  a+=rect(24,y,712,58,T['panel'],8,T['line'])
+  a+=icon('test',38,y+14,4.2,T['mint'] if i<4 else T['blue'])
+  a+=txt(79,y+23,title,17,T['fg'],700)
+  a+=txt(79,y+44,issuer,14,T['muted'])
+  if completed:a+=txt(718,y+44,completed,13,T['muted'],anchor='end')
+ svg('certificates-v1','Course completion certificates: '+ '; '.join(t+' — '+i+((' — '+d) if d else '') for t,i,d in certs),760,412,a)
+
+def stat_label():
+ p=D['profile']
+ return f"GitHub profile snapshot {D['date']}: {p['contributions']} contributions in last year, {p['repositories']} public repositories, {p['followers']} followers"
+def activity_label():
+ return f"GitHub contribution calendar snapshot {D['date']} — {D['profile']['contributions']} contributions in the last year"
+def language_label():
+ counts=Counter(r['language'] or 'Unclassified' for r in D['repoSample'])
+ return 'Primary languages by repository count, owned public non-forks: '+', '.join(f'{l} {v}' for l,v in counts.most_common())
 def stats():
  a=head('GitHub at a glance')
- vals=[(str(D['profile']['contributions']),'Contributions','last 12 months',T['blue']),(str(D['profile']['repositories']),'Repositories','profile count',T['mint']),(str(D['profile']['followers']),'Followers','profile count',T['amber'])]
+ vals=[(str(D['profile']['contributions']),'Contributions','last 12 months',T['blue']),(str(D['profile']['repositories']),'Repositories','public repositories',T['mint']),(str(D['profile']['followers']),'Followers','profile count',T['amber'])]
  for i,(v,l,detail,c) in enumerate(vals):
   x=24+i*240
-  a+=rect(x,69,232,143,T['panel'],8,T['line'])+word(v,x+18,83,6,c,T['cell'])+txt(x+18,151,l,22,T['fg'],700)+txt(x+18,176,detail,15,T['muted'])
-  # Small decorative pixel separator, not a progress bar.
+  n=min(6,194/max(1,len(v)*6))
+  a+=rect(x,69,232,143,T['panel'],8,T['line'])+word(v,x+18,83,n,c,T['cell'])+txt(x+18,151,l,22,T['fg'],700)+txt(x+18,176,detail,15,T['muted'])
   a+=line(x+18,195,x+214,195,T['line'],True)
- svg('stats-v2','GitHub profile snapshot 16 December 2026: 361 contributions in last year, 54 repositories, 10 followers',760,227,a)
+ svg('stats-live',stat_label(),760,227,a)
 def activity():
  a=head('Contribution activity')
- start=date(2025,12,14); end=date.fromisoformat(D['date'])
+ end=date.fromisoformat(D['date']); start=date.fromisoformat(D.get('startDate',(end-timedelta(days=365)).isoformat()))
  counts=D['contributions']; actual=[]; c=start
  while c<=end:
   actual.append((c,counts.get(c.isoformat(),0)));c+=timedelta(days=1)
  assert sum(v for _,v in actual)==D['profile']['contributions']
- a+=txt(24,83,'361',28,T['blue'],700)+txt(86,83,'contributions  ·  22 active days',17,T['muted'])
+ total=D['profile']['contributions']; active=sum(v>0 for _,v in actual)
+ v=str(total); labelx=24+len(v)*17+11
+ a+=txt(24,83,v,28,T['blue'],700)+txt(labelx,83,f'contributions  ·  {active} active days',17,T['muted'])
  monthpositions={}; marks=defaultdict(list)
+ origin=start-timedelta(days=(start.weekday()+1)%7)
+ cols=(end-origin).days//7+1; step=min(13,695/cols)
  for d,v in actual:
-  index=(d-start).days; col,row=divmod(index,7); x=41+col*13;y=115+row*13
+  index=(d-origin).days; col,row=divmod(index,7); x=41+col*step;y=115+row*13
   monthpositions.setdefault((d.year,d.month),x)
   level=0 if v==0 else 1 if v<=3 else 2 if v<=10 else 3 if v<=30 else 4
   marks[level].append((x,y))
  for level,cells in marks.items():
-  d=''.join(f'M{x+1} {y}h9l1 1v9l-1 1h-9l-1 -1v-9z' for x,y in cells)
-  a+=f'<path d="{d}" fill="{T["levels"][level]}"'+(' class="rise"' if level else '')+'/>'
+  for x,y in cells:a+=rect(round(x,2),y,round(step-1.5,2),11,T['levels'][level],1,extra='class="rise"' if level else '')
  for (yr,m),x in monthpositions.items():
-  if x>705 or (yr==2025 and m==12):continue
+  if x>705 or (yr,m)==(start.year,start.month):continue
   a+=txt(x,106,date(yr,m,1).strftime('%b'),11,T['muted'])
  a+=txt(24,137,'M',11,T['muted'])+txt(24,163,'W',11,T['muted'])+txt(24,189,'F',11,T['muted'])
  streak=best=0
@@ -195,21 +224,24 @@ def activity():
  a+=line(24,218,736,218)+txt(24,245,f'Longest streak: {best} days',17,T['fg'],700)+txt(564,245,'Less',13,T['muted'])
  for i,c in enumerate(T['levels']):a+=rect(604+i*17,232,13,13,c,2)
  a+=txt(697,245,'More',13,T['muted'])
- svg('activity-v3','Contribution calendar snapshot dated 16 December 2026; 361 contributions, 22 active days, longest streak '+str(best)+' days',760,262,a)
+ svg('activity-live',activity_label(),760,262,a)
 def languages():
  a=head('Languages by repository')
  cnt=Counter(r['language'] or 'Unclassified' for r in D['repoSample']); items=cnt.most_common()
- palette={'Java':T['amber'],'C++':T['blue'],'C#':T['mint'],'Rust':'#d8896e','Unclassified':T['muted']}
- # one square equals one repo; no inflated percentages
+ palette={'Java':T['amber'],'C++':T['blue'],'C#':T['mint'],'Rust':'#d8896e','Unclassified':T['muted'],'Python':'#758adb','JavaScript':'#d8bb55','HTML':'#e08363','CSS':'#b286e3','Shell':'#85aa65','TypeScript':'#4297d6'}
+ others=[T['blue'],T['mint'],T['amber'],'#9b86cc','#d8896e','#85aa65']
+ for i,(lng,n) in enumerate(items):palette.setdefault(lng,others[i%len(others)])
  order=[x for lng,n in items for x in [lng]*n]
  a+=txt(24,83,'One square = one repository',16,T['muted'])
  for i,lng in enumerate(order):
   x=24+(i%5)*38;y=98+(i//5)*38
   a+=rect(x,y,33,33,palette[lng],4,extra=f'class="rise" style="animation-delay:{i*.10}s"')
+ rows=max(3,math.ceil(len(items)/2))
  for i,(lng,n) in enumerate(items):
-  x=270+(i//3)*245;y=109+(i%3)*42
-  a+=rect(x,y-13,14,14,palette[lng],2)+txt(x+23,y,lng,18,T['fg'],700)+txt(x+215,y,str(n),19,palette[lng],700,'end',True)
- svg('languages-v3','Primary languages of 15 accessible public non-fork repositories, by repository count: '+', '.join(f'{l} {n}' for l,n in items),760,225,a)
+  x=270+(i//rows)*245;y=109+(i%rows)*42
+  a+=rect(x,y-13,14,14,palette[lng],2)+txt(x+23,y,lng,17,T['fg'],700)+txt(x+215,y,str(n),19,palette[lng],700,'end',True)
+ height=max(225,98+math.ceil(len(order)/5)*38+13,109+(rows-1)*42+29)
+ svg('languages-live',language_label(),760,height,a)
 PROJECTS=[
  ('geardot','GearDot','Windows peripheral battery monitor','Rust • Desktop utility','battery'),
  ('ecommerce','E-Commerce System','Cart, inventory and order processing','Java • OOP • Maven','cart'),
@@ -253,7 +285,18 @@ def footer():
  a+=txt(541,49,'in',22,'#ffffff',700)+txt(570,49,'Connect on LinkedIn',14,'#ffffff',700)
  a+=f'<path d="M712 46l8 -8m-7 0h7v7" stroke="#ffffff" stroke-width="1.7" fill="none" stroke-linecap="round"/>'
  svg('footer-v2',"Let's connect — discuss QA, testing and software projects on LinkedIn",760,88,a)
-for theme,T in THEMES.items():
- header();about();toolbox();stats();activity();languages();footer();project_heading();explore()
- for k,label in [('linkedin','LinkedIn'),('github','GitHub'),('x','X'),('telegram','Telegram'),('email','Email')]:contact(k,label)
- for p in PROJECTS:project(*p)
+if __name__=='__main__':
+ stats_only='--stats-only' in sys.argv
+ for theme,T in THEMES.items():
+  stats();activity();languages()
+  if not stats_only:
+   header();about();toolbox();certificates();footer();project_heading();explore()
+   for k,label in [('linkedin','LinkedIn'),('github','GitHub'),('x','X'),('telegram','Telegram'),('email','Email')]:contact(k,label)
+   for p in PROJECTS:project(*p)
+ if stats_only:
+  import re
+  p=ROOT.parent/'README.md';s=p.read_text()
+  for asset,label in [('stats-live',stat_label()),('activity-live',activity_label()),('languages-live',language_label())]:
+   s,n=re.subn(r'(<img\b[^>]*?alt=")[^"]*("[^>]*?src="profile/cards/'+asset+r'-dark\.svg")',lambda m:m[1]+esc(label)+m[2],s)
+   if n!=1:raise ValueError(f'Unexpected README reference for {asset}: {n}')
+  p.write_text(s)
