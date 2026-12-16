@@ -78,7 +78,7 @@ def tag(x,y,s,color=None,width=None):
  return rect(x,y,w,28,T['panel'],5,T['line'])+txt(x+w/2,y+19,s,13,color or T['muted'],700,'middle',True)
 def head(label,right=''):
  return icon('qa',24,21,2.7,T['mint'])+txt(52,39,label,24,weight=700)+(txt(736,38,right,14,T['muted'],anchor='end',mono=True) if right else '')+line(24,56,736,56)
-def svg(name,label,w,h,content):
+def svg(name,label,w,h,content,*,x=0,y=0,frame_w=None,frame_h=None):
  styles='''<style>
  .rise{animation:signal 9s ease-in-out infinite;opacity:1}
  .sweep{animation:sweep 8s ease-in-out infinite;opacity:.22}
@@ -88,7 +88,7 @@ def svg(name,label,w,h,content):
  @keyframes pulse{0%,100%{opacity:.55} 50%{opacity:1}}
  @media(prefers-reduced-motion:reduce){.rise,.sweep,.pulse{animation:none;opacity:1}.sweep{display:none}}
  </style>'''
- s=f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="{esc(label)}"><title>{esc(label)}</title>{styles}'+rect(.5,.5,w-1,h-1,T['bg'],13,T['line'])+content+'</svg>'
+ s=f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="{x} {y} {w} {h}" role="img" aria-label="{esc(label)}"><title>{esc(label)}</title>{styles}'+rect(.5,.5,(frame_w or w)-1,(frame_h or h)-1,T['bg'],13,T['line'])+content+'</svg>'
  (OUT/f'{name}-{theme}.svg').write_text(s,encoding='utf-8')
 def portrait():
  n=5.7; groups=defaultdict(list)
@@ -115,13 +115,17 @@ def header():
    a+=txt(x+24,y+15,label,12.5,T['fg'],700)+txt(x+24,y+28,'Learning',10,T['amber'],700)
   else:
    a+=txt(x+24,y+22,label,13,T['fg'],700)
- svg('header-v4','Ahmed Gaber — Software Tester, QA, Manual Testing, Test Case Design, Bug Reporting, Java, learning Test Automation',760,415,a)
+ svg('header-v5','Ahmed Gaber — Software Tester, QA, Manual Testing, Test Case Design, Bug Reporting, Java, learning Test Automation',760,409,a,frame_h=480)
 # Each contact button is a separately linked image; no remote badge dependency.
 def contact(k,label):
- widths={'linkedin':138,'github':130,'x':58,'telegram':148,'email':116}
+ # Each independently linked slice contains a portion of the shared header frame.
+ keys=['linkedin','github','x','telegram','email']
+ i=keys.index(k)
+ boundaries=[0,167.2,309.016,450.984,592.8,760]
+ sx=boundaries[i]; sw=boundaries[i+1]-sx
+ bx=24+144*i; by=417; bw=136
  brand={'linkedin':'#0a66c2','github':'#303844','x':'#151719','telegram':'#087cac','email':'#b74239'}[k]
  outline={'linkedin':'#58a6ed','github':'#687485','x':'#71757b','telegram':'#56b9df','email':'#dc8479'}[k]
- w=widths[k]
  accent='#ffffff'
  paths={
  'linkedin':'<path d="M4 9h3.5v13H4zm1.75-6.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM10 9h3.4v1.8c.8-1.4 2.1-2.2 4-2.2 3.2 0 4.6 1.8 4.6 5.3V22h-3.6v-7.1c0-2-.6-3.2-2.2-3.2-1.8 0-2.8 1.3-2.8 3.2V22H10z" fill="currentColor"/>',
@@ -130,14 +134,13 @@ def contact(k,label):
  'telegram':'<path d="M2.1 11.3 21 3.1c.87-.37 1.65.21 1.36 1.53L19 20.2c-.25 1.1-.9 1.38-1.82.85l-5.1-3.77-2.46 2.37c-.27.27-.5.5-1 .5l.37-5.2L18.5 6.3c.42-.38-.09-.6-.65-.23l-11.7 7.4-5.03-1.58c-1.1-.35-1.12-1.04.98-1.59Z" fill="currentColor"/>',
  'email':'<rect x="2.5" y="5.2" width="19" height="13.6" rx="2" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="m3.4 6.3 8.6 6.8 8.6-6.8" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>'
  }
- # Keep each badge compact and brand-distinct, with icon and label aligned.
- # X uses the recognizable brand mark only to avoid redundant X + X.
- ix=(w-26)/2 if k=='x' else 13
- a=f'<g transform="translate({ix},10) scale(1.08)">{paths[k].replace("currentColor",accent)}</g>'
- if k!='x':
-  a+=txt(48,29,label,16,accent,700)
- card=f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="46" viewBox="0 0 {w} 46" role="img" aria-label="{esc(label)}"><title>{esc(label)}</title>'+rect(.5,.5,w-1,45,brand,8,outline)+a+'</svg>'
- (OUT/f'contact-v3-{k}-{theme}.svg').write_text(card,encoding='utf-8')
+ # Clear, equal-size buttons with brand icons and high-contrast labels.
+ a=rect(bx,by,bw,46,brand,8,outline)
+ a+=f'<g transform="translate({bx+12},{by+11}) scale(1)">{paths[k].replace("currentColor",accent)}</g>'
+ text='X / Twitter' if k=='x' else label
+ a+=txt(bx+43,by+29,text,15,accent,700)
+ svg(f'contact-v4-{k}',text,sw,71,a,x=sx,y=409,frame_w=760,frame_h=480)
+
 def about():
  a=head('About me')
  rows=[('QA','Learning software testing and QA fundamentals','CURRENT'),('MANUAL','Designing test cases and executing tests','CURRENT'),('DEFECTS','Writing clear, reproducible bug reports','CURRENT'),('JAVA','Practicing Java, OOP and Maven projects','PRACTICE'),('AUTOMATION','Working toward Selenium and JUnit','NEXT')]
@@ -219,17 +222,32 @@ PROJECTS=[
  ('collections','Item Collection Manager','Collections and data structures','Java • Maven','db'),
  ('shopping','Shopping System','Cart, billing and object relationships','Java • OOP','cart'),
 ]
+# A single visual project frame, split into separately clickable SVG slices.
+PROJECT_FRAME_H=472
+def project_heading():
+ svg('projects-v2-heading','Featured projects',760,65,head('Featured projects'),frame_h=PROJECT_FRAME_H)
+
 def project(pid,name,desc,lang,k):
- a=rect(13,14,61,61,T['panel'],7,T['line'])+icon(k,25,26,5.3,T['mint'] if pid=='geardot' else T['amber'])+txt(89,36,name,19,T['fg'],700)+txt(89,62,lang,15,T['blue'],700)+f'<path d="M344 31l12 -12m-10 0h10v10" stroke="{T['blue']}" stroke-width="2" fill="none" stroke-linecap="round"/>'+txt(14,101,desc,16,T['muted'])
- svg(pid,f'{name}: {desc}. {lang}. Open repository.',370,117,a)
+ i=[p[0] for p in PROJECTS].index(pid)
+ sx=380*(i%2); sy=65+114*(i//2)
+ x=24 if i%2==0 else 386
+ y=sy+5; w=350; h=104
+ a=rect(x,y,w,h,T['panel'],9,T['line'])
+ a+=rect(x+12,y+12,52,52,T['bg'],7,T['line'])
+ a+=icon(k,x+22,y+22,4.6,T['mint'] if pid=='geardot' else T['amber'])
+ a+=txt(x+76,y+32,name,18.5,T['fg'],700)+txt(x+76,y+54,lang,15,T['blue'],700)
+ a+=f'<path d="M{x+w-27} {y+27}l12 -12m-10 0h10v10" stroke="{T['blue']}" stroke-width="2" fill="none" stroke-linecap="round"/>'
+ a+=txt(x+12,y+88,desc,15.5,T['muted'])
+ svg(f'projects-v2-{pid}',f'{name}: {desc}. {lang}. Open repository.',380,114,a,x=sx,y=sy,frame_w=760,frame_h=PROJECT_FRAME_H)
+
 def explore():
- # A genuine image-link button for GitHub Markdown, with light/dark contrast.
- a=rect(1,1,288,44,T['panel'],9,T['blue'])
- a+=f'<path d="M16 14h6l3 3h11v15H16z" fill="none" stroke="{T["blue"]}" stroke-width="1.8" stroke-linejoin="round"/><path d="M16 20h20" stroke="{T["blue"]}" stroke-width="1.5"/>'
- a+=txt(45,28,'Explore all repositories',16,T['fg'],700)
- a+=f'<path d="M257 23h15m-6-6 6 6-6 6" stroke="{T["blue"]}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>'
- card=f'<svg xmlns="http://www.w3.org/2000/svg" width="290" height="46" viewBox="0 0 290 46" role="img" aria-label="Explore all repositories"><title>Explore all repositories</title>'+a+'</svg>'
- (OUT/f'explore-repos-v1-{theme}.svg').write_text(card,encoding='utf-8')
+ y=407; x=235
+ a=rect(x+1,y+5,288,44,T['panel'],9,T['blue'])
+ a+=f'<path d="M{x+16} {y+18}h6l3 3h11v15h-20z" fill="none" stroke="{T["blue"]}" stroke-width="1.8" stroke-linejoin="round"/><path d="M{x+16} {y+24}h20" stroke="{T["blue"]}" stroke-width="1.5"/>'
+ a+=txt(x+45,y+32,'Explore all repositories',16,T['fg'],700)
+ a+=f'<path d="M{x+257} {y+27}h15m-6-6 6 6-6 6" stroke="{T["blue"]}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>'
+ svg('projects-v2-explore','Explore all repositories',760,65,a,y=y,frame_h=PROJECT_FRAME_H)
+
 def footer():
  # A compact, actionable closing card rather than decorative slogans.
  a=rect(24,21,4,46,T['mint'],2)+txt(43,38,"Let's connect",24,T['fg'],700)
@@ -239,6 +257,6 @@ def footer():
  a+=f'<path d="M712 46l8 -8m-7 0h7v7" stroke="#ffffff" stroke-width="1.7" fill="none" stroke-linecap="round"/>'
  svg('footer-v2',"Let's connect — discuss QA, testing and software projects on LinkedIn",760,88,a)
 for theme,T in THEMES.items():
- header();about();toolbox();stats();activity();languages();footer();explore()
+ header();about();toolbox();stats();activity();languages();footer();project_heading();explore()
  for k,label in [('linkedin','LinkedIn'),('github','GitHub'),('x','X'),('telegram','Telegram'),('email','Email')]:contact(k,label)
  for p in PROJECTS:project(*p)
