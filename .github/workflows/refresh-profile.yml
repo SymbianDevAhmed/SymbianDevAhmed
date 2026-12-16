@@ -1,0 +1,40 @@
+name: Refresh profile statistics
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 4 * * *'
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/refresh-profile.yml'
+      - 'profile/refresh_stats.py'
+permissions:
+  contents: write
+concurrency:
+  group: refresh-profile-main
+  cancel-in-progress: false
+jobs:
+  refresh:
+    if: github.repository == 'SymbianDevAhmed/SymbianDevAhmed' && github.ref_name == 'main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Checkout profile
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Fetch and validate real statistics
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 profile/refresh_stats.py
+      - name: Render statistics
+        run: python3 profile/render.py --stats-only
+      - name: Publish only changed snapshot and statistics cards
+        run: |
+          git add profile/snapshot.json profile/cards/stats-live-*.svg profile/cards/activity-live-*.svg profile/cards/languages-live-*.svg README.md
+          if git diff --cached --quiet; then
+            echo "No changes"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Refresh public profile statistics"
+          git push origin HEAD:main
