@@ -162,20 +162,20 @@ def toolbox():
 def certificates():
  a=head('Certifications & training')
  certs=[
+  ('Introduction to Software Testing Concepts & Techniques','ITI · Mahara-Tech','24 Aug 2021'),
   ('Functional Testing with Tester Work','Tester Work','29 Oct 2026'),
-  ('Introduction to Software Testing Concepts & Techniques','ITI · Mahara-Tech',''),
   ('Payment Testing with Tester Work','Tester Work','15 Nov 2026'),
   ('Know Your Customer (KYC) Testing','Tester Work','15 Nov 2026'),
   ('AI Initiation','Tester Work','15 Nov 2026'),
  ]
  for i,(title,issuer,completed) in enumerate(certs):
-  y=70+i*66
-  a+=rect(24,y,712,58,T['panel'],8,T['line'])
-  a+=icon('test',38,y+14,4.2,T['mint'] if i<4 else T['blue'])
-  a+=txt(79,y+23,title,17,T['fg'],700)
-  a+=txt(79,y+44,issuer,14,T['muted'])
-  if completed:a+=txt(718,y+44,completed,13,T['muted'],anchor='end')
- svg('certificates-v1','Course completion certificates: '+ '; '.join(t+' — '+i+((' — '+d) if d else '') for t,i,d in certs),760,412,a)
+  y=64+i*48
+  a+=rect(24,y,712,42,T['panel'],7,T['line'])
+  a+=icon('test',38,y+10,3.4,T['mint'] if i<4 else T['blue'])
+  a+=txt(70,y+17,title,16,T['fg'],700)
+  a+=txt(70,y+33,issuer,12.5,T['muted'])
+  if completed:a+=txt(718,y+33,completed,12.5,T['muted'],anchor='end')
+ svg('certificates-v2','Course completion certificates: '+ '; '.join(t+' — '+i+((' — '+d) if d else '') for t,i,d in certs),760,312,a)
 
 def stat_label():
  p=D['profile']
