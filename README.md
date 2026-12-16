@@ -14,38 +14,38 @@
 <a href="mailto:ahmed.g.abdeldayem@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/contact-v3-email-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/contact-v3-email-light.svg"><img width="116" alt="Email" src="profile/cards/contact-v3-email-dark.svg"></picture></a>
 </p>
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/about-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="profile/cards/about-light.svg">
-  <img alt="About me: QA, Manual Testing, Bug Reporting, Java and Test Automation" src="profile/cards/about-dark.svg" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/about-v2-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/about-v2-light.svg">
+  <img alt="About me: QA, Manual Testing, Bug Reporting, Java and Test Automation" src="profile/cards/about-v2-dark.svg" width="100%">
 </picture>
 <br>
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/toolbox-v2-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="profile/cards/toolbox-v2-light.svg">
-  <img alt="Tools and technologies I use or am learning" src="profile/cards/toolbox-v2-dark.svg" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/toolbox-v3-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/toolbox-v3-light.svg">
+  <img alt="Tools and technologies I use or am learning" src="profile/cards/toolbox-v3-dark.svg" width="100%">
 </picture>
 <br>
 <a href="https://github.com/SymbianDevAhmed">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="profile/cards/stats-light.svg">
-  <img alt="GitHub profile statistics — 16 December 2026" src="profile/cards/stats-dark.svg" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-v2-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/stats-v2-light.svg">
+  <img alt="GitHub profile statistics — 16 December 2026" src="profile/cards/stats-v2-dark.svg" width="100%">
 </picture>
 </a>
 <br>
 <a href="https://github.com/SymbianDevAhmed">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/activity-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="profile/cards/activity-light.svg">
-  <img alt="GitHub contribution calendar — 361 contributions in the last year" src="profile/cards/activity-dark.svg" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/activity-v2-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/activity-v2-light.svg">
+  <img alt="GitHub contribution calendar — 361 contributions in the last year" src="profile/cards/activity-v2-dark.svg" width="100%">
 </picture>
 </a>
 <br>
 <a href="https://github.com/SymbianDevAhmed?tab=repositories">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="profile/cards/languages-light.svg">
-  <img alt="Primary language by accessible public repository: Java, C++, C#, Rust and unclassified" src="profile/cards/languages-dark.svg" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-v2-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/languages-v2-light.svg">
+  <img alt="Primary language by accessible public repository: Java, C++, C#, Rust and unclassified" src="profile/cards/languages-v2-dark.svg" width="100%">
 </picture>
 </a>
 <br>

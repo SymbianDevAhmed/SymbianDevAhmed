@@ -139,16 +139,16 @@ def contact(k,label):
  card=f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="46" viewBox="0 0 {w} 46" role="img" aria-label="{esc(label)}"><title>{esc(label)}</title>'+rect(.5,.5,w-1,45,brand,8,outline)+a+'</svg>'
  (OUT/f'contact-v3-{k}-{theme}.svg').write_text(card,encoding='utf-8')
 def about():
- a=head('About me','learning / git log')
+ a=head('About me')
  rows=[('QA','Learning software testing and QA fundamentals','CURRENT'),('MANUAL','Designing test cases and executing tests','CURRENT'),('DEFECTS','Writing clear, reproducible bug reports','CURRENT'),('JAVA','Practicing Java, OOP and Maven projects','PRACTICE'),('AUTOMATION','Working toward Selenium and JUnit','NEXT')]
  a+=f'<path d="M45 78V{78+(len(rows)-1)*43}" stroke="{T["mint"]}" stroke-width="2" stroke-dasharray="3 4"/>'
  for i,(k,s,status) in enumerate(rows):
   y=80+i*43;c=T['amber'] if status=='NEXT' else T['mint']
-  a+=rect(39,y-5,13,13,c,2,extra=f'class="rise" style="animation-delay:{i*.13}s"')+txt(65,y+7,k,15,T['blue'],700,mono=True)+txt(191,y+7,s,17,T['fg'],500)+txt(736,y+7,status,13,c,700,'end',True)
+  a+=rect(39,y-5,13,13,c,2,extra=f'class="rise" style="animation-delay:{i*.13}s"')+txt(65,y+7,k,15,T['blue'],700,mono=True)+txt(191,y+7,s,17,T['fg'],500)
   if i<4:a+=line(65,y+23,736,y+23)
- svg('about','Current learning: quality assurance, manual testing, defect reporting, Java; next: automation',760,284,a)
+ svg('about-v2','Current learning: quality assurance, manual testing, defect reporting, Java; next: automation',760,284,a)
 def toolbox():
- a=head('Tools & technologies','learning & practice')
+ a=head('Tools & technologies')
  items=[('java','Java'),('git','Git'),('git','GitHub'),('jira','Jira'),('api','Postman'),('ide','IntelliJ IDEA'),('ide','VS Code'),('db','SQL Server'),('db','MySQL'),('code','C++'),('code','C#'),('maven','Maven')]
  for j,(k,s) in enumerate(items):
   x=24+(j%6)*120;y=70+(j//6)*87
@@ -158,18 +158,18 @@ def toolbox():
  for i,(k,s) in enumerate([('selenium','Selenium'),('junit','JUnit'),('python','Python basics')]):
   x=24+i*240;y=285
   a+=rect(x,y,232,80,T['panel'],7,T['line'])+icon(k,x+100,y+10,4.6,T['amber'])+txt(x+116,y+66,s,14,T['fg'],600,'middle')
- svg('toolbox-v2','Java, Git, GitHub, Jira, Postman, IntelliJ, VS Code, SQL Server, MySQL, C++, C#, Maven. Currently learning Selenium, JUnit, and Python basics.',760,381,a)
+ svg('toolbox-v3','Java, Git, GitHub, Jira, Postman, IntelliJ, VS Code, SQL Server, MySQL, C++, C#, Maven. Currently learning Selenium, JUnit, and Python basics.',760,381,a)
 def stats():
- a=head('GitHub at a glance','16 DEC 2026')
+ a=head('GitHub at a glance')
  vals=[(str(D['profile']['contributions']),'Contributions','last 12 months',T['blue']),(str(D['profile']['repositories']),'Repositories','profile count',T['mint']),(str(D['profile']['followers']),'Followers','profile count',T['amber'])]
  for i,(v,l,detail,c) in enumerate(vals):
   x=24+i*240
   a+=rect(x,69,232,143,T['panel'],8,T['line'])+word(v,x+18,83,6,c,T['cell'])+txt(x+18,151,l,22,T['fg'],700)+txt(x+18,176,detail,15,T['muted'])
   # Small decorative pixel separator, not a progress bar.
   a+=line(x+18,195,x+214,195,T['line'],True)
- svg('stats','GitHub profile snapshot 16 December 2026: 361 contributions in last year, 54 repositories, 10 followers',760,227,a)
+ svg('stats-v2','GitHub profile snapshot 16 December 2026: 361 contributions in last year, 54 repositories, 10 followers',760,227,a)
 def activity():
- a=head('Contribution activity','last 12 months')
+ a=head('Contribution activity')
  start=date(2025,12,14); end=date.fromisoformat(D['date'])
  counts=D['contributions']; actual=[]; c=start
  while c<=end:
@@ -195,9 +195,9 @@ def activity():
  a+=line(24,218,736,218)+txt(24,245,f'Longest streak: {best} days',17,T['fg'],700)+txt(280,245,'Less',13,T['muted'])
  for i,c in enumerate(T['levels']):a+=rect(320+i*17,232,13,13,c,2)
  a+=txt(413,245,'More',13,T['muted'])+txt(736,245,'Snapshot • 16 Dec 2026',13,T['muted'],anchor='end')
- svg('activity','Contribution calendar snapshot; 361 contributions, 22 active days, longest streak '+str(best)+' days',760,262,a)
+ svg('activity-v2','Contribution calendar snapshot; 361 contributions, 22 active days, longest streak '+str(best)+' days',760,262,a)
 def languages():
- a=head('Languages by repository','15 verified public non-forks')
+ a=head('Languages by repository')
  cnt=Counter(r['language'] or 'Unclassified' for r in D['repoSample']); items=cnt.most_common()
  palette={'Java':T['amber'],'C++':T['blue'],'C#':T['mint'],'Rust':'#d8896e','Unclassified':T['muted']}
  # one square equals one repo; no inflated percentages
@@ -210,7 +210,7 @@ def languages():
   x=270+(i//3)*245;y=109+(i%3)*42
   a+=rect(x,y-13,14,14,palette[lng],2)+txt(x+23,y,lng,18,T['fg'],700)+txt(x+215,y,str(n),19,palette[lng],700,'end',True)
  a+=txt(24,238,'Primary languages of repositories available to this preview; not code-byte percentages.',14,T['muted'])
- svg('languages','15 accessible public non-fork repos: '+', '.join(f'{l} {n}' for l,n in items),760,256,a)
+ svg('languages-v2','15 accessible public non-fork repos: '+', '.join(f'{l} {n}' for l,n in items),760,256,a)
 PROJECTS=[
  ('geardot','GearDot','Windows peripheral battery monitor','Rust • Desktop utility','battery'),
  ('ecommerce','E-Commerce System','Cart, inventory and order processing','Java • OOP • Maven','cart'),
