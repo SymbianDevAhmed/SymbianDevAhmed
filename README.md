@@ -1,48 +1,104 @@
+<!-- Review branch only. Do not merge into main before approval. -->
 <div align="center">
-
-<img src="profile/cards/header.svg" alt="Ahmed Gaber — Software Testing, QA and Java" width="900">
-
-[LinkedIn](https://www.linkedin.com/in/symbiandevahmed/) · [GitHub](https://github.com/SymbianDevAhmed)
-
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/header-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/header-light.svg">
+  <img alt="Ahmed Gaber — Aspiring Software Tester | QA | Java" src="profile/cards/header-dark.svg" width="100%">
+</picture>
+<br>
+<p><a href="https://www.linkedin.com/in/symbiandevahmed/">LinkedIn</a> &nbsp;·&nbsp; <a href="https://github.com/SymbianDevAhmed/SymbianDevAhmed">GitHub</a> &nbsp;·&nbsp; <a href="https://twitter.com/SymbianDevAhmed">X</a> &nbsp;·&nbsp; <a href="https://t.me/SymbianDevAhmad">Telegram</a> &nbsp;·&nbsp; <a href="mailto:ahmed.g.abdeldayem@gmail.com">Email</a></p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/about-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/about-light.svg">
+  <img alt="About me: QA, Manual Testing, Bug Reporting, Java and Test Automation" src="profile/cards/about-dark.svg" width="100%">
+</picture>
+<br>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/toolbox-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/toolbox-light.svg">
+  <img alt="Tools and technologies I use or am learning" src="profile/cards/toolbox-dark.svg" width="100%">
+</picture>
+<br>
+<a href="https://github.com/SymbianDevAhmed/SymbianDevAhmed">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/stats-light.svg">
+  <img alt="GitHub profile statistics — 16 December 2026" src="profile/cards/stats-dark.svg" width="100%">
+</picture>
+</a>
+<br>
+<a href="https://github.com/SymbianDevAhmed/SymbianDevAhmed">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/activity-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/activity-light.svg">
+  <img alt="GitHub contribution calendar — 361 contributions in the last year" src="profile/cards/activity-dark.svg" width="100%">
+</picture>
+</a>
+<br>
+<a href="https://github.com/SymbianDevAhmed/SymbianDevAhmed?tab=repositories">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/languages-light.svg">
+  <img alt="Primary language by accessible public repository: Java, C++, C#, Rust and unclassified" src="profile/cards/languages-dark.svg" width="100%">
+</picture>
+</a>
+<br>
 </div>
 
-## About me
-
-Aspiring software tester building practical skills in manual testing, test case design, defect reporting and Java, with a focus on progressing toward test automation.
-
-## QA & learning
+## Featured projects
 
 <div align="center">
-<img src="profile/cards/qa.svg" width="49%" alt="Quality assurance learning focus">
-<img src="profile/cards/toolbox.svg" width="49%" alt="Technical toolbox">
+<a href="https://github.com/SymbianDevAhmed/GearDot">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/geardot-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/geardot-light.svg">
+  <img alt="GearDot" src="profile/cards/geardot-dark.svg" width="48.8%">
+</picture>
+</a>
+<a href="https://github.com/SymbianDevAhmed/E-Commerce-System">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/ecommerce-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/ecommerce-light.svg">
+  <img alt="E-Commerce System" src="profile/cards/ecommerce-dark.svg" width="48.8%">
+</picture>
+</a>
+<br>
+<a href="https://github.com/SymbianDevAhmed/StudentManagementSystem">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/student-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/student-light.svg">
+  <img alt="Student Management System" src="profile/cards/student-dark.svg" width="48.8%">
+</picture>
+</a>
+<a href="https://github.com/SymbianDevAhmed/StringCalculator">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/calculator-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/calculator-light.svg">
+  <img alt="String Calculator" src="profile/cards/calculator-dark.svg" width="48.8%">
+</picture>
+</a>
+<br>
+<a href="https://github.com/SymbianDevAhmed/ItemCollectionManager">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/collections-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/collections-light.svg">
+  <img alt="Item Collection Manager" src="profile/cards/collections-dark.svg" width="48.8%">
+</picture>
+</a>
+<a href="https://github.com/SymbianDevAhmed/ShoppingSystem">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/shopping-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/shopping-light.svg">
+  <img alt="Shopping System" src="profile/cards/shopping-dark.svg" width="48.8%">
+</picture>
+</a>
+<br>
+<p><a href="https://github.com/SymbianDevAhmed/SymbianDevAhmed?tab=repositories">Explore all repositories →</a></p>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/footer-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/footer-light.svg">
+  <img alt="Every bug is a lesson. Every project is progress." src="profile/cards/footer-dark.svg" width="100%">
+</picture>
 </div>
 
-| Focus | Current direction |
-|---|---|
-| Manual testing | Test scenarios, execution and defect documentation |
-| Java | Core Java, OOP and collections |
-| Test automation | Learning Selenium and automated test design |
-| Development workflow | Git, GitHub and Maven |
-
-## Featured project
-
-**[GearDot](https://github.com/SymbianDevAhmed/GearDot)** — Windows peripheral battery monitor built with Rust.
-
-## Java projects
-
-| Repository | Focus |
-|---|---|
-| [E-Commerce System](https://github.com/SymbianDevAhmed/E-Commerce-System) | OOP, cart and order processing |
-| [Student Management System](https://github.com/SymbianDevAhmed/StudentManagementSystem) | Students, courses, grades and attendance |
-| [String Calculator](https://github.com/SymbianDevAhmed/StringCalculator) | Input parsing and arithmetic |
-| [Item Collection Manager](https://github.com/SymbianDevAhmed/ItemCollectionManager) | Java collections and data structures |
-
-## GitHub activity
-
-<!-- Dynamic statistics will be added after API integration and validation. -->
-
-<div align="center">
-
-**Learn · Test · Build · Improve**
-
-</div>
+<sub>Statistics and contribution grid are a verified snapshot from 16 Dec 2026; automatic refresh is not enabled on this review branch.</sub>

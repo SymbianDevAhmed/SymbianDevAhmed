@@ -1,0 +1,109 @@
+{
+  "date": "2026-12-16",
+  "profile": {
+    "repositories": 54,
+    "followers": 10,
+    "contributions": 361
+  },
+  "repoSample": [
+    {
+      "name": "StudentManagementSystem",
+      "language": "Java",
+      "stars": 1
+    },
+    {
+      "name": "Bank-System",
+      "language": "C++",
+      "stars": 1
+    },
+    {
+      "name": "StringCalculator",
+      "language": "Java",
+      "stars": 1
+    },
+    {
+      "name": "ItemCollectionManager",
+      "language": "Java",
+      "stars": 1
+    },
+    {
+      "name": "ECommerceInventorySystem",
+      "language": "Java",
+      "stars": 1
+    },
+    {
+      "name": "Pharmacy",
+      "language": "C#",
+      "stars": 1
+    },
+    {
+      "name": "ShoppingSystem",
+      "language": "Java",
+      "stars": 1
+    },
+    {
+      "name": "E-Commerce-System",
+      "language": "Java",
+      "stars": 1
+    },
+    {
+      "name": "UniversityCourseManagement",
+      "language": "Java",
+      "stars": 1
+    },
+    {
+      "name": "GearDot",
+      "language": "Rust",
+      "stars": 1
+    },
+    {
+      "name": "SoccerLeagueSystem",
+      "language": "Java",
+      "stars": 1
+    },
+    {
+      "name": "SelfStudy",
+      "language": "Java",
+      "stars": 1
+    },
+    {
+      "name": "ACM",
+      "language": "C++",
+      "stars": 0
+    },
+    {
+      "name": "krackattacks-test-ap-ft",
+      "language": null,
+      "stars": 0
+    },
+    {
+      "name": "SymbianDevAhmed",
+      "language": null,
+      "stars": 0
+    }
+  ],
+  "contributions": {
+    "2026-07-21": 1,
+    "2026-07-24": 2,
+    "2026-08-25": 1,
+    "2026-08-26": 46,
+    "2026-08-27": 23,
+    "2026-09-04": 3,
+    "2026-09-05": 32,
+    "2026-09-06": 5,
+    "2026-09-07": 4,
+    "2026-10-12": 8,
+    "2026-11-09": 10,
+    "2026-11-10": 1,
+    "2026-11-22": 5,
+    "2026-11-25": 20,
+    "2026-11-26": 117,
+    "2026-11-27": 6,
+    "2026-11-29": 1,
+    "2026-11-30": 63,
+    "2026-12-01": 1,
+    "2026-12-07": 6,
+    "2026-12-08": 1,
+    "2026-12-16": 5
+  }
+}
