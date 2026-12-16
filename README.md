@@ -2,6 +2,8 @@
 
 # 👋 Ahmed Gaber
 
+<img src="profile/cards/header.svg" width="900" alt="Animated Ahmed Gaber profile header">
+
 ### 🧪 Aspiring Software Tester | QA | Java
 
 
@@ -53,6 +55,9 @@ I’m building my skills through practical projects and working toward Test Auto
 <div align="center">
 
 ## 🧪 About Me
+
+<img src="profile/cards/qa.svg" width="49%" alt="Quality assurance focus">
+<img src="profile/cards/toolbox.svg" width="49%" alt="Technical toolbox">
 
 <img align="right" src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Animals/Penguin.png" width="15%" alt="Penguin">
 
@@ -200,6 +205,10 @@ I’m building my skills through practical projects and working toward Test Auto
 
 ## 🚀 Projects
 
+### Featured Project
+
+[GearDot](https://github.com/SymbianDevAhmed/GearDot) — Windows peripheral battery monitor built with Rust.
+
 > 🚧 I'm currently building my first practical projects.
 
 ### 🧪 Software Testing Projects
@@ -210,7 +219,7 @@ Test Cases • Test Scenarios • Bug Reports • Test Execution
 
 ### ☕ Java Projects
 
-**Coming Soon...**
+[E-Commerce System](https://github.com/SymbianDevAhmed/E-Commerce-System) · [Student Management System](https://github.com/SymbianDevAhmed/StudentManagementSystem) · [String Calculator](https://github.com/SymbianDevAhmed/StringCalculator) · [Item Collection Manager](https://github.com/SymbianDevAhmed/ItemCollectionManager)
 
 Java Fundamentals • Problem Solving • Console Applications
 
