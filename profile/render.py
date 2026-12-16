@@ -102,14 +102,20 @@ def portrait():
 def header():
  a=portrait()+txt(24,30,'PROFILE / SYMBIANDEVAHMED',13,T['muted'],700,mono=True)+txt(736,30,'CAIRO, EGYPT',13,T['muted'],anchor='end',mono=True)
  a+=word('AHMED',275,49,15.8,T['blue'],T['cell'])+word('GABER',275,165,15.8,T['mint'],T['cell'])
- # Full-width role strip: align the title and expertise rather than stacking slogans.
+ # Role strip with equal-sized skill cards. Automation is explicitly a learning goal.
  a+=line(24,291,736,291)
- a+=rect(24,305,712,62,T['panel'],9,T['line'])
- a+=rect(24,316,4,40,T['mint'],2)+txt(44,344,'Software Tester',29,T['fg'],700)
- a+=f'<path d="M316 320V352" stroke="{T["line"]}"/>'
- for x,w,l,c in [(337,83,'QA',T['mint']),(430,178,'Manual Testing',T['blue']),(618,100,'Java',T['amber'])]:
-  a+=rect(x,318,w,36,T['bg'],6,T['line'])+rect(x+12,332,8,8,c,2)+txt(x+29,341,l,15,T['fg'],700)
- svg('header-v3','Ahmed Gaber — Software Tester, QA, Manual Testing, Java',760,384,a)
+ a+=rect(24,305,712,94,T['panel'],9,T['line'])
+ a+=rect(24,318,4,68,T['mint'],2)+txt(43,361,'Software Tester',26,T['fg'],700)
+ a+=f'<path d="M263 320V384" stroke="{T["line"]}"/>'
+ skills=[('QA',T['mint']),('Manual Testing',T['blue']),('Test Case Design',T['blue']),('Bug Reporting',T['mint']),('Java',T['amber']),('Test Automation',T['amber'])]
+ for i,(label,c) in enumerate(skills):
+  x=278+(i%3)*151; y=314+(i//3)*40
+  a+=rect(x,y,143,35,T['bg'],6,T['line'])+rect(x+10,y+13,8,8,c,2)
+  if i==5:
+   a+=txt(x+24,y+15,label,12.5,T['fg'],700)+txt(x+24,y+28,'Learning',10,T['amber'],700)
+  else:
+   a+=txt(x+24,y+22,label,13,T['fg'],700)
+ svg('header-v4','Ahmed Gaber — Software Tester, QA, Manual Testing, Test Case Design, Bug Reporting, Java, learning Test Automation',760,415,a)
 # Each contact button is a separately linked image; no remote badge dependency.
 def contact(k,label):
  widths={'linkedin':138,'github':130,'x':58,'telegram':148,'email':116}

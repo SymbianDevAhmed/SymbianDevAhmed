@@ -1,9 +1,9 @@
 <!-- Review branch only. Do not merge into main before approval. -->
 <div align="center">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/header-v3-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="profile/cards/header-v3-light.svg">
-  <img alt="Ahmed Gaber — Software Tester | QA | Java" src="profile/cards/header-v3-dark.svg" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/header-v4-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/header-v4-light.svg">
+  <img alt="Ahmed Gaber — Software Tester | QA | Manual Testing | Test Case Design | Bug Reporting | Java | Learning Test Automation" src="profile/cards/header-v4-dark.svg" width="100%">
 </picture>
 <br>
 <p align="center">
