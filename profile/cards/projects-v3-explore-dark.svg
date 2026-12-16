@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="65" viewBox="0 407 760 65" role="img" aria-label="Explore all repositories"><title>Explore all repositories</title><style>
+ .rise{animation:signal 9s ease-in-out infinite;opacity:1}
+ .sweep{animation:sweep 8s ease-in-out infinite;opacity:.22}
+ .pulse{animation:pulse 4s ease-in-out infinite}
+ @keyframes signal{0%,7%{opacity:.40} 13%,91%{opacity:1} 96%,100%{opacity:.40}}
+ @keyframes sweep{0%,100%{transform:translateY(0);opacity:0} 12%{opacity:.24} 54%{transform:translateY(185px);opacity:.2} 70%,99%{transform:translateY(185px);opacity:0}}
+ @keyframes pulse{0%,100%{opacity:.55} 50%{opacity:1}}
+ @media(prefers-reduced-motion:reduce){.rise,.sweep,.pulse{animation:none;opacity:1}.sweep{display:none}}
+ </style><rect x="0.5" y="0.5" width="759" height="471" rx="13" fill="#0b1522" stroke="#243c53" /><rect x="250.5" y="414.5" width="259" height="39" rx="8" fill="#101f30" stroke="#58c9ff" /><path d="M264 425h6l3 3h11v14h-20z" fill="none" stroke="#58c9ff" stroke-width="1.8" stroke-linejoin="round"/><path d="M264 431h20" stroke="#58c9ff" stroke-width="1.5"/><text x="293" y="439" font-size="15" fill="#ebf4ff" font-weight="700" text-anchor="start" font-family="Arial, Helvetica, sans-serif">Explore all repositories</text><path d="M482 434h14m-6-6 6 6-6 6" stroke="#58c9ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
