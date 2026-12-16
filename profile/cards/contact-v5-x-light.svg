@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="141.96799999999996" height="71" viewBox="309.016 384 141.96799999999996 71" role="img" aria-label="X / Twitter"><title>X / Twitter</title><style>
+ .rise{animation:signal 9s ease-in-out infinite;opacity:1}
+ .sweep{animation:sweep 8s ease-in-out infinite;opacity:.22}
+ .pulse{animation:pulse 4s ease-in-out infinite}
+ @keyframes signal{0%,7%{opacity:.40} 13%,91%{opacity:1} 96%,100%{opacity:.40}}
+ @keyframes sweep{0%,100%{transform:translateY(0);opacity:0} 12%{opacity:.24} 54%{transform:translateY(185px);opacity:.2} 70%,99%{transform:translateY(185px);opacity:0}}
+ @keyframes pulse{0%,100%{opacity:.55} 50%{opacity:1}}
+ @media(prefers-reduced-motion:reduce){.rise,.sweep,.pulse{animation:none;opacity:1}.sweep{display:none}}
+ </style><rect x="0.5" y="0.5" width="759" height="454" rx="13" fill="#f4f9fd" stroke="#b5cddd" /><rect x="312" y="392" width="136" height="46" rx="8" fill="#151719" stroke="#71757b" /><g transform="translate(324,403) scale(1)"><path d="M3 3h4.7l5.1 6.8L18.6 3H21l-7 8.3L22 21h-5l-5.5-7.4L5 21H2.6l7.6-9L3 3Zm3 1.7 11.9 14.6h1L7 4.7H6Z" fill="#ffffff"/></g><text x="355" y="421" font-size="15" fill="#ffffff" font-weight="700" text-anchor="start" font-family="Arial, Helvetica, sans-serif">X / Twitter</text></svg>
