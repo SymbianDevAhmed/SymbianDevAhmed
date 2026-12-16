@@ -100,7 +100,7 @@ def portrait():
   a+=f'<path d="{d}" fill="{AV["colors"][p]}" class="rise" style="animation-delay:{p*.035:.2f}s"/>'
  return a+rect(34,59,205,2,T['mint'],0,extra='class="sweep"') 
 def header():
- a=portrait()+txt(24,30,'PROFILE / SYMBIANDEVAHMED',13,T['muted'],700,mono=True)+txt(736,30,'CAIRO, EGYPT',13,T['muted'],anchor='end',mono=True)
+ a=portrait()
  a+=word('AHMED',275,49,15.8,T['blue'],T['cell'])+word('GABER',275,165,15.8,T['mint'],T['cell'])
  # Role strip with equal-sized skill cards. Automation is explicitly a learning goal.
  a+=line(24,291,736,291)
@@ -112,7 +112,7 @@ def header():
   x=278+(i%3)*151; y=314+(i//3)*40
   a+=rect(x,y,143,35,T['bg'],6,T['line'])+rect(x+10,y+13,8,8,c,2)
   a+=txt(x+24,y+22,label,13,T['fg'],700)
- svg('header-v6','Ahmed Gaber — Software Tester, QA, Manual Testing, Test Case Design, Bug Reporting, Java, learning Test Automation',760,409,a,frame_h=480)
+ svg('header-v7','Ahmed Gaber — Software Tester, QA, Manual Testing, Test Case Design, Bug Reporting, Java, learning Test Automation',760,384,'<g transform="translate(0,-25)">'+a+'</g>',frame_h=455)
 # Each contact button is a separately linked image; no remote badge dependency.
 def contact(k,label):
  # Each independently linked slice contains a portion of the shared header frame.
@@ -120,7 +120,7 @@ def contact(k,label):
  i=keys.index(k)
  boundaries=[0,167.2,309.016,450.984,592.8,760]
  sx=boundaries[i]; sw=boundaries[i+1]-sx
- bx=24+144*i; by=417; bw=136
+ bx=24+144*i; by=392; bw=136
  brand={'linkedin':'#0a66c2','github':'#303844','x':'#151719','telegram':'#087cac','email':'#b74239'}[k]
  outline={'linkedin':'#58a6ed','github':'#687485','x':'#71757b','telegram':'#56b9df','email':'#dc8479'}[k]
  accent='#ffffff'
@@ -136,7 +136,7 @@ def contact(k,label):
  a+=f'<g transform="translate({bx+12},{by+11}) scale(1)">{paths[k].replace("currentColor",accent)}</g>'
  text='X / Twitter' if k=='x' else label
  a+=txt(bx+43,by+29,text,15,accent,700)
- svg(f'contact-v4-{k}',text,sw,71,a,x=sx,y=409,frame_w=760,frame_h=480)
+ svg(f'contact-v5-{k}',text,sw,71,a,x=sx,y=384,frame_w=760,frame_h=455)
 
 def about():
  a=head('About me')
