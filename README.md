@@ -12,7 +12,7 @@
 </p>
 
 <p align="center">
-<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/certificates-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/certificates-v2-light.svg"><img alt="Certifications and training: Software Testing Concepts and Techniques (24 Aug 2021), Functional Testing (29 Oct 2026), Payment Testing, KYC Testing and AI Initiation (15 Nov 2026)" src="profile/cards/certificates-v2-dark.svg" width="100%"></picture>
+<picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/certificates-v3-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/certificates-v3-light.svg"><img alt="Certifications: Software Testing Concepts and Techniques (24 Aug 2021), Functional Testing (29 Oct 2026), Payment Testing, KYC Testing and AI Initiation (15 Nov 2026)" src="profile/cards/certificates-v3-dark.svg" width="100%"></picture>
 </p>
 
 <p align="center">
