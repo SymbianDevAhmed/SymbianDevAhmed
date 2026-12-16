@@ -99,10 +99,12 @@ def calendar():
     return (*validate_calendar(days, c["totalContributions"]), c["totalContributions"])
 
 def repositories():
+    # Authenticate public REST reads to avoid shared-runner anonymous API rate limits.
+    token = os.environ.get("GH_TOKEN")
     all_repos = []
     for page in range(1, 101):
         q = urlencode({"type":"owner","per_page":100,"page":page})
-        batch = json.loads(get(f"{API}/users/{LOGIN}/repos?{q}"))
+        batch = json.loads(get(f"{API}/users/{LOGIN}/repos?{q}", token=token))
         if not isinstance(batch, list):
             raise ValueError("Unexpected repository response")
         all_repos.extend(batch)
@@ -110,7 +112,7 @@ def repositories():
             break
     else:
         raise ValueError("Repository pagination limit exceeded")
-    profile = json.loads(get(f"{API}/users/{LOGIN}"))
+    profile = json.loads(get(f"{API}/users/{LOGIN}", token=token))
     if len({r["id"] for r in all_repos}) != len(all_repos) or len(all_repos) != profile["public_repos"]:
         raise ValueError("Public repository listing incomplete")
     owned = [{"name":r["name"],"language":r["language"],"stars":r["stargazers_count"]}
