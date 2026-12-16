@@ -221,12 +221,23 @@ PROJECTS=[
 def project(pid,name,desc,lang,k):
  a=rect(13,14,61,61,T['panel'],7,T['line'])+icon(k,25,26,5.3,T['mint'] if pid=='geardot' else T['amber'])+txt(89,36,name,19,T['fg'],700)+txt(89,62,lang,15,T['blue'],700)+f'<path d="M344 31l12 -12m-10 0h10v10" stroke="{T['blue']}" stroke-width="2" fill="none" stroke-linecap="round"/>'+txt(14,101,desc,16,T['muted'])
  svg(pid,f'{name}: {desc}. {lang}. Open repository.',370,117,a)
+def explore():
+ # A genuine image-link button for GitHub Markdown, with light/dark contrast.
+ a=rect(1,1,288,44,T['panel'],9,T['blue'])
+ a+=f'<path d="M16 14h6l3 3h11v15H16z" fill="none" stroke="{T["blue"]}" stroke-width="1.8" stroke-linejoin="round"/><path d="M16 20h20" stroke="{T["blue"]}" stroke-width="1.5"/>'
+ a+=txt(45,28,'Explore all repositories',16,T['fg'],700)
+ a+=f'<path d="M257 23h15m-6-6 6 6-6 6" stroke="{T["blue"]}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/>'
+ card=f'<svg xmlns="http://www.w3.org/2000/svg" width="290" height="46" viewBox="0 0 290 46" role="img" aria-label="Explore all repositories"><title>Explore all repositories</title>'+a+'</svg>'
+ (OUT/f'explore-repos-v1-{theme}.svg').write_text(card,encoding='utf-8')
 def footer():
- a=txt(24,36,'LEARN',18,T['blue'],700,mono=True)+txt(148,36,'TEST',18,T['mint'],700,mono=True)+txt(256,36,'BUILD',18,T['amber'],700,mono=True)+txt(371,36,'IMPROVE',18,T['blue'],700,mono=True)
- for i in range(13):a+=rect(510+i*17,22,13,13,[T['blue'],T['mint'],T['amber']][i%3],2,extra=f'class="rise" style="animation-delay:{i*.13}s"')
- a+=txt(24,64,'Every bug is a lesson. Every project is progress.',18,T['muted'])
- svg('footer','Learn, test, build, improve. Every bug is a lesson. Every project is progress.',760,82,a)
+ # A compact, actionable closing card rather than decorative slogans.
+ a=rect(24,21,4,46,T['mint'],2)+txt(43,38,"Let's connect",24,T['fg'],700)
+ a+=txt(43,61,'Discuss QA, testing and software projects.',15,T['muted'])
+ a+=rect(526,23,208,42,'#0a66c2',8,'#58a6ed')
+ a+=txt(541,49,'in',22,'#ffffff',700)+txt(570,49,'Connect on LinkedIn',14,'#ffffff',700)
+ a+=f'<path d="M712 46l8 -8m-7 0h7v7" stroke="#ffffff" stroke-width="1.7" fill="none" stroke-linecap="round"/>'
+ svg('footer-v2',"Let's connect — discuss QA, testing and software projects on LinkedIn",760,88,a)
 for theme,T in THEMES.items():
- header();about();toolbox();stats();activity();languages();footer()
+ header();about();toolbox();stats();activity();languages();footer();explore()
  for k,label in [('linkedin','LinkedIn'),('github','GitHub'),('x','X'),('telegram','Telegram'),('email','Email')]:contact(k,label)
  for p in PROJECTS:project(*p)

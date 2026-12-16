@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="88" viewBox="0 0 760 88" role="img" aria-label="Let&#x27;s connect — discuss QA, testing and software projects on LinkedIn"><title>Let&#x27;s connect — discuss QA, testing and software projects on LinkedIn</title><style>
+ .rise{animation:signal 9s ease-in-out infinite;opacity:1}
+ .sweep{animation:sweep 8s ease-in-out infinite;opacity:.22}
+ .pulse{animation:pulse 4s ease-in-out infinite}
+ @keyframes signal{0%,7%{opacity:.40} 13%,91%{opacity:1} 96%,100%{opacity:.40}}
+ @keyframes sweep{0%,100%{transform:translateY(0);opacity:0} 12%{opacity:.24} 54%{transform:translateY(185px);opacity:.2} 70%,99%{transform:translateY(185px);opacity:0}}
+ @keyframes pulse{0%,100%{opacity:.55} 50%{opacity:1}}
+ @media(prefers-reduced-motion:reduce){.rise,.sweep,.pulse{animation:none;opacity:1}.sweep{display:none}}
+ </style><rect x="0.5" y="0.5" width="759" height="87" rx="13" fill="#0b1522" stroke="#243c53" /><rect x="24" y="21" width="4" height="46" rx="2" fill="#55dfc1" /><text x="43" y="38" font-size="24" fill="#ebf4ff" font-weight="700" text-anchor="start" font-family="Arial, Helvetica, sans-serif">Let&#x27;s connect</text><text x="43" y="61" font-size="15" fill="#a9c1d4" font-weight="400" text-anchor="start" font-family="Arial, Helvetica, sans-serif">Discuss QA, testing and software projects.</text><rect x="526" y="23" width="208" height="42" rx="8" fill="#0a66c2" stroke="#58a6ed" /><text x="541" y="49" font-size="22" fill="#ffffff" font-weight="700" text-anchor="start" font-family="Arial, Helvetica, sans-serif">in</text><text x="570" y="49" font-size="14" fill="#ffffff" font-weight="700" text-anchor="start" font-family="Arial, Helvetica, sans-serif">Connect on LinkedIn</text><path d="M712 46l8 -8m-7 0h7v7" stroke="#ffffff" stroke-width="1.7" fill="none" stroke-linecap="round"/></svg>
