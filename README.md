@@ -15,7 +15,7 @@
 </p>
 
 <p align="center">
-<a href="https://github.com/SymbianDevAhmed"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/activity-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/activity-v2-light.svg"><img alt="GitHub contribution calendar — 361 contributions in the last year" src="profile/cards/activity-v2-dark.svg" width="100%"></picture></a>
+<a href="https://github.com/SymbianDevAhmed"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/activity-v3-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/activity-v3-light.svg"><img alt="GitHub contribution calendar snapshot, 16 December 2026 — 361 contributions in the last year" src="profile/cards/activity-v3-dark.svg" width="100%"></picture></a>
 </p>
 
 <p align="center">
