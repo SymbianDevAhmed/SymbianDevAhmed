@@ -160,7 +160,7 @@ def toolbox():
   a+=rect(x,y,232,80,T['panel'],7,T['line'])+icon(k,x+100,y+10,4.6,T['amber'])+txt(x+116,y+66,s,14,T['fg'],600,'middle')
  svg('toolbox-v3','Java, Git, GitHub, Jira, Postman, IntelliJ, VS Code, SQL Server, MySQL, C++, C#, Maven. Currently learning Selenium, JUnit, and Python basics.',760,381,a)
 def certificates():
- a=head('Certifications & training')
+ a=head('Certifications')
  certs=[
   ('Introduction to Software Testing Concepts & Techniques','ITI · Mahara-Tech','24 Aug 2021'),
   ('Functional Testing with Tester Work','Tester Work','29 Oct 2026'),
@@ -175,7 +175,7 @@ def certificates():
   a+=txt(70,y+17,title,16,T['fg'],700)
   a+=txt(70,y+33,issuer,12.5,T['muted'])
   if completed:a+=txt(718,y+33,completed,12.5,T['muted'],anchor='end')
- svg('certificates-v2','Course completion certificates: '+ '; '.join(t+' — '+i+((' — '+d) if d else '') for t,i,d in certs),760,312,a)
+ svg('certificates-v3','Course completion certificates: '+ '; '.join(t+' — '+i+((' — '+d) if d else '') for t,i,d in certs),760,312,a)
 
 def stat_label():
  p=D['profile']
