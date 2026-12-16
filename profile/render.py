@@ -192,10 +192,10 @@ def activity():
  streak=best=0
  for _,v in actual:
   streak=streak+1 if v else 0;best=max(best,streak)
- a+=line(24,218,736,218)+txt(24,245,f'Longest streak: {best} days',17,T['fg'],700)+txt(280,245,'Less',13,T['muted'])
- for i,c in enumerate(T['levels']):a+=rect(320+i*17,232,13,13,c,2)
- a+=txt(413,245,'More',13,T['muted'])+txt(736,245,'Snapshot • 16 Dec 2026',13,T['muted'],anchor='end')
- svg('activity-v2','Contribution calendar snapshot; 361 contributions, 22 active days, longest streak '+str(best)+' days',760,262,a)
+ a+=line(24,218,736,218)+txt(24,245,f'Longest streak: {best} days',17,T['fg'],700)+txt(564,245,'Less',13,T['muted'])
+ for i,c in enumerate(T['levels']):a+=rect(604+i*17,232,13,13,c,2)
+ a+=txt(697,245,'More',13,T['muted'])
+ svg('activity-v3','Contribution calendar snapshot dated 16 December 2026; 361 contributions, 22 active days, longest streak '+str(best)+' days',760,262,a)
 def languages():
  a=head('Languages by repository')
  cnt=Counter(r['language'] or 'Unclassified' for r in D['repoSample']); items=cnt.most_common()
