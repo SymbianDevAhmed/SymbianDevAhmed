@@ -186,7 +186,7 @@ PROJECTS=[
  ('shopping','Shopping System','Cart, billing and object relationships','Java • OOP','cart'),
 ]
 def project(pid,name,desc,lang,k):
- a=rect(13,14,61,61,T['panel'],7,T['line'])+icon(k,25,26,5.3,T['mint'] if pid=='geardot' else T['amber'])+txt(89,36,name,19,T['fg'],700)+txt(89,62,lang,15,T['blue'],700)+txt(354,25,'↗',21,T['blue'],700,'end')+txt(14,101,desc,16,T['muted'])
+ a=rect(13,14,61,61,T['panel'],7,T['line'])+icon(k,25,26,5.3,T['mint'] if pid=='geardot' else T['amber'])+txt(89,36,name,19,T['fg'],700)+txt(89,62,lang,15,T['blue'],700)+f'<path d="M344 31l12 -12m-10 0h10v10" stroke="{T['blue']}" stroke-width="2" fill="none" stroke-linecap="round"/>'+txt(14,101,desc,16,T['muted'])
  svg(pid,f'{name}: {desc}. {lang}. Open repository.',370,117,a)
 def footer():
  a=txt(24,36,'LEARN',18,T['blue'],700,mono=True)+txt(148,36,'TEST',18,T['mint'],700,mono=True)+txt(256,36,'BUILD',18,T['amber'],700,mono=True)+txt(371,36,'IMPROVE',18,T['blue'],700,mono=True)

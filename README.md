@@ -6,7 +6,7 @@
   <img alt="Ahmed Gaber — Aspiring Software Tester | QA | Java" src="profile/cards/header-dark.svg" width="100%">
 </picture>
 <br>
-<p><a href="https://www.linkedin.com/in/symbiandevahmed/">LinkedIn</a> &nbsp;·&nbsp; <a href="https://github.com/SymbianDevAhmed/SymbianDevAhmed">GitHub</a> &nbsp;·&nbsp; <a href="https://twitter.com/SymbianDevAhmed">X</a> &nbsp;·&nbsp; <a href="https://t.me/SymbianDevAhmad">Telegram</a> &nbsp;·&nbsp; <a href="mailto:ahmed.g.abdeldayem@gmail.com">Email</a></p>
+<p><a href="https://www.linkedin.com/in/symbiandevahmed/">LinkedIn</a> &nbsp;·&nbsp; <a href="https://github.com/SymbianDevAhmed">GitHub</a> &nbsp;·&nbsp; <a href="https://twitter.com/SymbianDevAhmed">X</a> &nbsp;·&nbsp; <a href="https://t.me/SymbianDevAhmad">Telegram</a> &nbsp;·&nbsp; <a href="mailto:ahmed.g.abdeldayem@gmail.com">Email</a></p>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/about-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="profile/cards/about-light.svg">
@@ -19,7 +19,7 @@
   <img alt="Tools and technologies I use or am learning" src="profile/cards/toolbox-dark.svg" width="100%">
 </picture>
 <br>
-<a href="https://github.com/SymbianDevAhmed/SymbianDevAhmed">
+<a href="https://github.com/SymbianDevAhmed">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="profile/cards/stats-light.svg">
@@ -27,7 +27,7 @@
 </picture>
 </a>
 <br>
-<a href="https://github.com/SymbianDevAhmed/SymbianDevAhmed">
+<a href="https://github.com/SymbianDevAhmed">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/activity-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="profile/cards/activity-light.svg">
@@ -35,7 +35,7 @@
 </picture>
 </a>
 <br>
-<a href="https://github.com/SymbianDevAhmed/SymbianDevAhmed?tab=repositories">
+<a href="https://github.com/SymbianDevAhmed?tab=repositories">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="profile/cards/languages-light.svg">
@@ -93,7 +93,7 @@
 </picture>
 </a>
 <br>
-<p><a href="https://github.com/SymbianDevAhmed/SymbianDevAhmed?tab=repositories">Explore all repositories →</a></p>
+<p><a href="https://github.com/SymbianDevAhmed?tab=repositories">Explore all repositories →</a></p>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/footer-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="profile/cards/footer-light.svg">
