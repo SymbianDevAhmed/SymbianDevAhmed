@@ -19,9 +19,9 @@
 </picture>
 <br>
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/toolbox-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="profile/cards/toolbox-light.svg">
-  <img alt="Tools and technologies I use or am learning" src="profile/cards/toolbox-dark.svg" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/toolbox-v2-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/toolbox-v2-light.svg">
+  <img alt="Tools and technologies I use or am learning" src="profile/cards/toolbox-v2-dark.svg" width="100%">
 </picture>
 <br>
 <a href="https://github.com/SymbianDevAhmed">
