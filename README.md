@@ -1,17 +1,17 @@
 <!-- Review branch only. Do not merge into main before approval. -->
 <div align="center">
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/header-dark.svg">
-  <source media="(prefers-color-scheme: light)" srcset="profile/cards/header-light.svg">
-  <img alt="Ahmed Gaber — Software Tester | QA | Java" src="profile/cards/header-dark.svg" width="100%">
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/header-v3-dark.svg">
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/header-v3-light.svg">
+  <img alt="Ahmed Gaber — Software Tester | QA | Java" src="profile/cards/header-v3-dark.svg" width="100%">
 </picture>
 <br>
 <p align="center">
-<a href="https://www.linkedin.com/in/symbiandevahmed/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/contact-linkedin-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/contact-linkedin-light.svg"><img width="138" alt="LinkedIn" src="profile/cards/contact-linkedin-dark.svg"></picture></a>
-<a href="https://github.com/SymbianDevAhmed"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/contact-github-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/contact-github-light.svg"><img width="130" alt="GitHub" src="profile/cards/contact-github-dark.svg"></picture></a>
-<a href="https://twitter.com/SymbianDevAhmed"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/contact-x-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/contact-x-light.svg"><img width="58" alt="X" src="profile/cards/contact-x-dark.svg"></picture></a>
-<a href="https://t.me/SymbianDevAhmad"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/contact-telegram-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/contact-telegram-light.svg"><img width="148" alt="Telegram" src="profile/cards/contact-telegram-dark.svg"></picture></a>
-<a href="mailto:ahmed.g.abdeldayem@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/contact-email-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/contact-email-light.svg"><img width="116" alt="Email" src="profile/cards/contact-email-dark.svg"></picture></a>
+<a href="https://www.linkedin.com/in/symbiandevahmed/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/contact-v3-linkedin-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/contact-v3-linkedin-light.svg"><img width="138" alt="LinkedIn" src="profile/cards/contact-v3-linkedin-dark.svg"></picture></a>
+<a href="https://github.com/SymbianDevAhmed"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/contact-v3-github-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/contact-v3-github-light.svg"><img width="130" alt="GitHub" src="profile/cards/contact-v3-github-dark.svg"></picture></a>
+<a href="https://twitter.com/SymbianDevAhmed"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/contact-v3-x-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/contact-v3-x-light.svg"><img width="58" alt="X" src="profile/cards/contact-v3-x-dark.svg"></picture></a>
+<a href="https://t.me/SymbianDevAhmad"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/contact-v3-telegram-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/contact-v3-telegram-light.svg"><img width="148" alt="Telegram" src="profile/cards/contact-v3-telegram-dark.svg"></picture></a>
+<a href="mailto:ahmed.g.abdeldayem@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/contact-v3-email-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/contact-v3-email-light.svg"><img width="116" alt="Email" src="profile/cards/contact-v3-email-dark.svg"></picture></a>
 </p>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/about-dark.svg">

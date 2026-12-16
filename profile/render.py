@@ -109,7 +109,7 @@ def header():
  a+=f'<path d="M316 320V352" stroke="{T["line"]}"/>'
  for x,w,l,c in [(337,83,'QA',T['mint']),(430,178,'Manual Testing',T['blue']),(618,100,'Java',T['amber'])]:
   a+=rect(x,318,w,36,T['bg'],6,T['line'])+rect(x+12,332,8,8,c,2)+txt(x+29,341,l,15,T['fg'],700)
- svg('header','Ahmed Gaber — Software Tester, QA, Manual Testing, Java',760,384,a)
+ svg('header-v3','Ahmed Gaber — Software Tester, QA, Manual Testing, Java',760,384,a)
 # Each contact button is a separately linked image; no remote badge dependency.
 def contact(k,label):
  widths={'linkedin':138,'github':130,'x':58,'telegram':148,'email':116}
@@ -131,7 +131,7 @@ def contact(k,label):
  if k!='x':
   a+=txt(48,29,label,16,accent,700)
  card=f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="46" viewBox="0 0 {w} 46" role="img" aria-label="{esc(label)}"><title>{esc(label)}</title>'+rect(.5,.5,w-1,45,brand,8,outline)+a+'</svg>'
- (OUT/f'contact-{k}-{theme}.svg').write_text(card,encoding='utf-8')
+ (OUT/f'contact-v3-{k}-{theme}.svg').write_text(card,encoding='utf-8')
 def about():
  a=head('About me','learning / git log')
  rows=[('QA','Learning software testing and QA fundamentals','CURRENT'),('MANUAL','Designing test cases and executing tests','CURRENT'),('DEFECTS','Writing clear, reproducible bug reports','CURRENT'),('JAVA','Practicing Java, OOP and Maven projects','PRACTICE'),('AUTOMATION','Working toward Selenium and JUnit','NEXT')]
