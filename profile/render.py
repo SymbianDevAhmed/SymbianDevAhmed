@@ -153,11 +153,12 @@ def toolbox():
  for j,(k,s) in enumerate(items):
   x=24+(j%6)*120;y=70+(j//6)*87
   a+=rect(x,y,112,80,T['panel'],7,T['line'])+icon(k,x+40,y+10,4.6,[T['amber'],T['mint'],T['blue']][j%3])+txt(x+56,y+66,s,14,T['fg'],600,'middle')
- a+=line(24,249,736,249)+txt(25,274,'LEARNING',14,T['amber'],700,mono=True)
+ a+=line(24,249,736,249)+txt(24,273,'Currently learning',17,T['amber'],700)
+ # Each learning card spans two columns of the same tool grid.
  for i,(k,s) in enumerate([('selenium','Selenium'),('junit','JUnit'),('python','Python basics')]):
-  x=183+i*181
-  a+=icon(k,x,258,3.1,T['amber'])+txt(x+29,275,s,16,T['fg'],600)
- svg('toolbox','Java, Git, GitHub, Jira, Postman, IntelliJ, VS Code, SQL Server, MySQL, C++, C#, Python. Next step: Selenium, JUnit; Python also being learned.',760,297,a)
+  x=24+i*240;y=285
+  a+=rect(x,y,232,80,T['panel'],7,T['line'])+icon(k,x+100,y+10,4.6,T['amber'])+txt(x+116,y+66,s,14,T['fg'],600,'middle')
+ svg('toolbox-v2','Java, Git, GitHub, Jira, Postman, IntelliJ, VS Code, SQL Server, MySQL, C++, C#, Maven. Currently learning Selenium, JUnit, and Python basics.',760,381,a)
 def stats():
  a=head('GitHub at a glance','16 DEC 2026')
  vals=[(str(D['profile']['contributions']),'Contributions','last 12 months',T['blue']),(str(D['profile']['repositories']),'Repositories','profile count',T['mint']),(str(D['profile']['followers']),'Followers','profile count',T['amber'])]
