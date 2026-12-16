@@ -15,15 +15,15 @@
 </p>
 
 <p align="center">
-<a href="https://github.com/SymbianDevAhmed"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-live-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/stats-live-light.svg"><img alt="GitHub profile snapshot 2026-12-16: 361 contributions in last year, 54 public repositories, 10 followers" src="profile/cards/stats-live-dark.svg" width="100%"></picture></a>
+<a href="https://github.com/SymbianDevAhmed"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-live-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/stats-live-light.svg"><img alt="GitHub profile snapshot 2026-12-16: 385 contributions in last year, 54 public repositories, 10 followers" src="profile/cards/stats-live-dark.svg" width="100%"></picture></a>
 </p>
 
 <p align="center">
-<a href="https://github.com/SymbianDevAhmed"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/activity-live-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/activity-live-light.svg"><img alt="GitHub contribution calendar snapshot 2026-12-16 — 361 contributions in the last year" src="profile/cards/activity-live-dark.svg" width="100%"></picture></a>
+<a href="https://github.com/SymbianDevAhmed"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/activity-live-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/activity-live-light.svg"><img alt="GitHub contribution calendar snapshot 2026-12-16 — 385 contributions in the last year" src="profile/cards/activity-live-dark.svg" width="100%"></picture></a>
 </p>
 
 <p align="center">
-<a href="https://github.com/SymbianDevAhmed?tab=repositories"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-live-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/languages-live-light.svg"><img alt="Primary languages by repository count, owned public non-forks: Java 9, C++ 2, Unclassified 2, C# 1, Rust 1" src="profile/cards/languages-live-dark.svg" width="100%"></picture></a>
+<a href="https://github.com/SymbianDevAhmed?tab=repositories"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-live-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/languages-live-light.svg"><img alt="Primary languages by repository count, owned public non-forks: Java 9, C++ 2, Rust 1, Unclassified 1, C# 1, Python 1" src="profile/cards/languages-live-dark.svg" width="100%"></picture></a>
 </p>
 
 <p align="center">
