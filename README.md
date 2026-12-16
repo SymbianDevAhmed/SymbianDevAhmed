@@ -23,7 +23,7 @@
 </p>
 
 <p align="center">
-<a href="https://github.com/SymbianDevAhmed?tab=repositories"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-live-v2-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/languages-live-v2-light.svg"><img alt="Primary languages by repository count, owned public non-forks: Java 9, C++ 2, Rust 1, Unclassified 1, C# 1, Python 1" src="profile/cards/languages-live-v2-dark.svg" width="100%"></picture></a>
+<a href="https://github.com/SymbianDevAhmed?tab=repositories"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-live-v3-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/languages-live-v3-light.svg"><img alt="Primary languages by repository count, owned public non-forks: Java 9, C++ 2, Rust 1, C# 1, Python 1, Unclassified 1" src="profile/cards/languages-live-v3-dark.svg" width="100%"></picture></a>
 </p>
 
 <p align="center">
