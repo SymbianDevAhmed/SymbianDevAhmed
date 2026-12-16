@@ -111,11 +111,8 @@ def header():
  for i,(label,c) in enumerate(skills):
   x=278+(i%3)*151; y=314+(i//3)*40
   a+=rect(x,y,143,35,T['bg'],6,T['line'])+rect(x+10,y+13,8,8,c,2)
-  if i==5:
-   a+=txt(x+24,y+15,label,12.5,T['fg'],700)+txt(x+24,y+28,'Learning',10,T['amber'],700)
-  else:
-   a+=txt(x+24,y+22,label,13,T['fg'],700)
- svg('header-v5','Ahmed Gaber — Software Tester, QA, Manual Testing, Test Case Design, Bug Reporting, Java, learning Test Automation',760,409,a,frame_h=480)
+  a+=txt(x+24,y+22,label,13,T['fg'],700)
+ svg('header-v6','Ahmed Gaber — Software Tester, QA, Manual Testing, Test Case Design, Bug Reporting, Java, learning Test Automation',760,409,a,frame_h=480)
 # Each contact button is a separately linked image; no remote badge dependency.
 def contact(k,label):
  # Each independently linked slice contains a portion of the shared header frame.
@@ -212,8 +209,7 @@ def languages():
  for i,(lng,n) in enumerate(items):
   x=270+(i//3)*245;y=109+(i%3)*42
   a+=rect(x,y-13,14,14,palette[lng],2)+txt(x+23,y,lng,18,T['fg'],700)+txt(x+215,y,str(n),19,palette[lng],700,'end',True)
- a+=txt(24,238,'Primary languages of repositories available to this preview; not code-byte percentages.',14,T['muted'])
- svg('languages-v2','15 accessible public non-fork repos: '+', '.join(f'{l} {n}' for l,n in items),760,256,a)
+ svg('languages-v3','Primary languages of 15 accessible public non-fork repositories, by repository count: '+', '.join(f'{l} {n}' for l,n in items),760,225,a)
 PROJECTS=[
  ('geardot','GearDot','Windows peripheral battery monitor','Rust • Desktop utility','battery'),
  ('ecommerce','E-Commerce System','Cart, inventory and order processing','Java • OOP • Maven','cart'),
