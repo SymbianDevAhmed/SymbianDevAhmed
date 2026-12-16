@@ -91,22 +91,32 @@ def svg(name,label,w,h,content):
  s=f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="{esc(label)}"><title>{esc(label)}</title>{styles}'+rect(.5,.5,w-1,h-1,T['bg'],13,T['line'])+content+'</svg>'
  (OUT/f'{name}-{theme}.svg').write_text(s,encoding='utf-8')
 def portrait():
- n=5.5; groups=defaultdict(list)
+ n=5.7; groups=defaultdict(list)
  for i,p in enumerate(AV['pixels']):
   r,c=divmod(i,36); groups[p].append((r,c))
- a=rect(24,49,218,218,T['panel'],9,T['line'])
+ a=rect(24,49,225,225,T['panel'],9,T['line'])
  for p,cells in groups.items():
   d=''.join(f'M{34+c*n:.1f} {59+r*n:.1f}h{n-.65:.2f}v{n-.65:.2f}h-{n-.65:.2f}z' for r,c in cells)
   a+=f'<path d="{d}" fill="{AV["colors"][p]}" class="rise" style="animation-delay:{p*.035:.2f}s"/>'
- return a+rect(34,59,197,2,T['mint'],0,extra='class="sweep"') 
+ return a+rect(34,59,205,2,T['mint'],0,extra='class="sweep"') 
 def header():
  a=portrait()+txt(24,30,'PROFILE / SYMBIANDEVAHMED',13,T['muted'],700,mono=True)+txt(736,30,'CAIRO, EGYPT',13,T['muted'],anchor='end',mono=True)
  a+=word('AHMED',275,49,15.8,T['blue'],T['cell'])+word('GABER',275,165,15.8,T['mint'],T['cell'])
- a+=line(275,286,733,286,dash=True)+txt(275,316,'Software Tester',28,T['fg'],700)+txt(275,342,'QA  /  MANUAL TESTING  /  JAVA',16,T['blue'],700,mono=True)+txt(275,365,'Learn • Test • Build • Improve',17,T['muted'])
- svg('header','Ahmed Gaber — Software Tester, QA, Manual Testing, Java',760,385,a)
+ # Full-width role strip: align the title and expertise rather than stacking slogans.
+ a+=line(24,291,736,291)
+ a+=rect(24,305,712,62,T['panel'],9,T['line'])
+ a+=rect(24,316,4,40,T['mint'],2)+txt(44,344,'Software Tester',29,T['fg'],700)
+ a+=f'<path d="M316 320V352" stroke="{T["line"]}"/>'
+ for x,w,l,c in [(337,83,'QA',T['mint']),(430,178,'Manual Testing',T['blue']),(618,100,'Java',T['amber'])]:
+  a+=rect(x,318,w,36,T['bg'],6,T['line'])+rect(x+12,332,8,8,c,2)+txt(x+29,341,l,15,T['fg'],700)
+ svg('header','Ahmed Gaber — Software Tester, QA, Manual Testing, Java',760,384,a)
 # Each contact button is a separately linked image; no remote badge dependency.
 def contact(k,label):
- accent={'linkedin':T['blue'],'github':T['fg'],'x':T['fg'],'telegram':T['blue'],'email':T['amber']}[k]
+ widths={'linkedin':138,'github':130,'x':58,'telegram':148,'email':116}
+ brand={'linkedin':'#0a66c2','github':'#303844','x':'#151719','telegram':'#087cac','email':'#b74239'}[k]
+ outline={'linkedin':'#58a6ed','github':'#687485','x':'#71757b','telegram':'#56b9df','email':'#dc8479'}[k]
+ w=widths[k]
+ accent='#ffffff'
  paths={
  'linkedin':'<path d="M4 9h3.5v13H4zm1.75-6.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM10 9h3.4v1.8c.8-1.4 2.1-2.2 4-2.2 3.2 0 4.6 1.8 4.6 5.3V22h-3.6v-7.1c0-2-.6-3.2-2.2-3.2-1.8 0-2.8 1.3-2.8 3.2V22H10z" fill="currentColor"/>',
  'github':'<path d="M12 1.4a10.7 10.7 0 0 0-3.4 20.9c.53.1.73-.23.73-.51v-2.05c-2.97.64-3.6-1.26-3.6-1.26-.49-1.24-1.19-1.57-1.19-1.57-.97-.67.07-.66.07-.66 1.08.08 1.65 1.1 1.65 1.1.95 1.64 2.5 1.16 3.1.88.1-.69.38-1.16.68-1.42-2.37-.27-4.87-1.18-4.87-5.29 0-1.17.42-2.13 1.1-2.88-.11-.27-.48-1.36.1-2.83 0 0 .9-.29 2.94 1.1a10.2 10.2 0 0 1 5.35 0c2.04-1.39 2.94-1.1 2.94-1.1.58 1.47.21 2.56.1 2.83.69.75 1.1 1.71 1.1 2.88 0 4.12-2.5 5.02-4.89 5.28.39.34.73 1 .73 2.02v2.97c0 .28.2.62.74.51A10.7 10.7 0 0 0 12 1.4Z" fill="currentColor"/>',
@@ -114,8 +124,14 @@ def contact(k,label):
  'telegram':'<path d="M2.1 11.3 21 3.1c.87-.37 1.65.21 1.36 1.53L19 20.2c-.25 1.1-.9 1.38-1.82.85l-5.1-3.77-2.46 2.37c-.27.27-.5.5-1 .5l.37-5.2L18.5 6.3c.42-.38-.09-.6-.65-.23l-11.7 7.4-5.03-1.58c-1.1-.35-1.12-1.04.98-1.59Z" fill="currentColor"/>',
  'email':'<rect x="2.5" y="5.2" width="19" height="13.6" rx="2" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="m3.4 6.3 8.6 6.8 8.6-6.8" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>'
  }
- a=rect(8,6,30,30,T['panel'],7)+f'<g transform="translate(11,9)" color="{accent}">{paths[k].replace('currentColor',accent)}</g>'+txt(46,27,label,15,T['fg'],700)
- svg('contact-'+k,label,138,42,a)
+ # Keep each badge compact and brand-distinct, with icon and label aligned.
+ # X uses the recognizable brand mark only to avoid redundant X + X.
+ ix=(w-26)/2 if k=='x' else 13
+ a=f'<g transform="translate({ix},10) scale(1.08)">{paths[k].replace("currentColor",accent)}</g>'
+ if k!='x':
+  a+=txt(48,29,label,16,accent,700)
+ card=f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="46" viewBox="0 0 {w} 46" role="img" aria-label="{esc(label)}"><title>{esc(label)}</title>'+rect(.5,.5,w-1,45,brand,8,outline)+a+'</svg>'
+ (OUT/f'contact-{k}-{theme}.svg').write_text(card,encoding='utf-8')
 def about():
  a=head('About me','learning / git log')
  rows=[('QA','Learning software testing and QA fundamentals','CURRENT'),('MANUAL','Designing test cases and executing tests','CURRENT'),('DEFECTS','Writing clear, reproducible bug reports','CURRENT'),('JAVA','Practicing Java, OOP and Maven projects','PRACTICE'),('AUTOMATION','Working toward Selenium and JUnit','NEXT')]
