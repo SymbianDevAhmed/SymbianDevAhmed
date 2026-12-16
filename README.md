@@ -12,6 +12,11 @@ Aspiring software tester building practical skills in manual testing, test case 
 
 ## QA & learning
 
+<div align="center">
+<img src="profile/cards/qa.svg" width="49%" alt="Quality assurance learning focus">
+<img src="profile/cards/toolbox.svg" width="49%" alt="Technical toolbox">
+</div>
+
 | Focus | Current direction |
 |---|---|
 | Manual testing | Test scenarios, execution and defect documentation |
