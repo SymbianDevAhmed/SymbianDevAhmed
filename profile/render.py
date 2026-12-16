@@ -184,7 +184,7 @@ def activity_label():
  return f"GitHub contribution calendar snapshot {D['date']} — {D['profile']['contributions']} contributions in the last year"
 def language_label():
  counts=Counter(r['language'] or 'Unclassified' for r in D['repoSample'])
- return 'Primary languages by repository count, owned public non-forks: '+', '.join(f'{l} {v}' for l,v in counts.most_common())
+ return 'Primary languages by repository count, owned public non-forks: '+', '.join(f'{l} {v}' for l,v in sorted(counts.most_common(),key=lambda item:item[0]=='Unclassified'))
 def stats():
  a=head('GitHub at a glance')
  vals=[(str(D['profile']['contributions']),'Contributions','last 12 months',T['blue']),(str(D['profile']['repositories']),'Repositories','public repositories',T['mint']),(str(D['profile']['followers']),'Followers','profile count',T['amber'])]
@@ -227,7 +227,7 @@ def activity():
  svg('activity-live',activity_label(),760,262,a)
 def languages():
  a=head('Languages by repository')
- cnt=Counter(r['language'] or 'Unclassified' for r in D['repoSample']); items=cnt.most_common()
+ cnt=Counter(r['language'] or 'Unclassified' for r in D['repoSample']); items=sorted(cnt.most_common(),key=lambda item:item[0]=='Unclassified')
  palette={'Java':T['amber'],'C++':T['blue'],'C#':T['mint'],'Rust':'#d8896e','Unclassified':T['muted'],'Python':'#758adb','JavaScript':'#d8bb55','HTML':'#e08363','CSS':'#b286e3','Shell':'#85aa65','TypeScript':'#4297d6'}
  others=[T['blue'],T['mint'],T['amber'],'#9b86cc','#d8896e','#85aa65']
  for i,(lng,n) in enumerate(items):palette.setdefault(lng,others[i%len(others)])
@@ -240,7 +240,7 @@ def languages():
   x=270+(i//rows)*245;y=85+(i%rows)*42
   a+=rect(x,y-13,14,14,palette[lng],2)+txt(x+23,y,lng,17,T['fg'],700)+txt(x+215,y,str(n),19,palette[lng],700,'end',True)
  height=max(201,74+math.ceil(len(order)/5)*38+13,85+(rows-1)*42+29)
- svg('languages-live-v2',language_label(),760,height,a)
+ svg('languages-live-v3',language_label(),760,height,a)
 PROJECTS=[
  ('geardot','GearDot','Windows peripheral battery monitor','Rust • Desktop utility','battery'),
  ('ecommerce','E-Commerce System','Cart, inventory and order processing','Java • OOP • Maven','cart'),
@@ -295,7 +295,7 @@ if __name__=='__main__':
  if stats_only:
   import re
   p=ROOT.parent/'README.md';s=p.read_text()
-  for asset,label in [('stats-live',stat_label()),('activity-live',activity_label()),('languages-live-v2',language_label())]:
+  for asset,label in [('stats-live',stat_label()),('activity-live',activity_label()),('languages-live-v3',language_label())]:
    s,n=re.subn(r'(<img\b[^>]*?alt=")[^"]*("[^>]*?src="profile/cards/'+asset+r'-dark\.svg")',lambda m:m[1]+esc(label)+m[2],s)
    if n!=1:raise ValueError(f'Unexpected README reference for {asset}: {n}')
   p.write_text(s)
