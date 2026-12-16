@@ -3,10 +3,16 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/header-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="profile/cards/header-light.svg">
-  <img alt="Ahmed Gaber — Aspiring Software Tester | QA | Java" src="profile/cards/header-dark.svg" width="100%">
+  <img alt="Ahmed Gaber — Software Tester | QA | Java" src="profile/cards/header-dark.svg" width="100%">
 </picture>
 <br>
-<p><a href="https://www.linkedin.com/in/symbiandevahmed/">LinkedIn</a> &nbsp;·&nbsp; <a href="https://github.com/SymbianDevAhmed">GitHub</a> &nbsp;·&nbsp; <a href="https://twitter.com/SymbianDevAhmed">X</a> &nbsp;·&nbsp; <a href="https://t.me/SymbianDevAhmad">Telegram</a> &nbsp;·&nbsp; <a href="mailto:ahmed.g.abdeldayem@gmail.com">Email</a></p>
+<p align="center">
+<a href="https://www.linkedin.com/in/symbiandevahmed/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/contact-linkedin-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/contact-linkedin-light.svg"><img width="138" alt="LinkedIn" src="profile/cards/contact-linkedin-dark.svg"></picture></a>
+<a href="https://github.com/SymbianDevAhmed"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/contact-github-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/contact-github-light.svg"><img width="138" alt="GitHub" src="profile/cards/contact-github-dark.svg"></picture></a>
+<a href="https://twitter.com/SymbianDevAhmed"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/contact-x-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/contact-x-light.svg"><img width="138" alt="X" src="profile/cards/contact-x-dark.svg"></picture></a>
+<a href="https://t.me/SymbianDevAhmad"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/contact-telegram-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/contact-telegram-light.svg"><img width="138" alt="Telegram" src="profile/cards/contact-telegram-dark.svg"></picture></a>
+<a href="mailto:ahmed.g.abdeldayem@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/contact-email-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/contact-email-light.svg"><img width="138" alt="Email" src="profile/cards/contact-email-dark.svg"></picture></a>
+</p>
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/about-dark.svg">
   <source media="(prefers-color-scheme: light)" srcset="profile/cards/about-light.svg">
