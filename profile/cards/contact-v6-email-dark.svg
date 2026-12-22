@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="254" height="71" viewBox="506 384 254 71" role="img" aria-label="Email"><title>Email</title><style>
+ .rise{animation:signal 9s ease-in-out infinite;opacity:1}
+ .sweep{animation:sweep 8s ease-in-out infinite;opacity:.22}
+ .pulse{animation:pulse 4s ease-in-out infinite}
+ @keyframes signal{0%,7%{opacity:.40} 13%,91%{opacity:1} 96%,100%{opacity:.40}}
+ @keyframes sweep{0%,100%{transform:translateY(0);opacity:0} 12%{opacity:.24} 54%{transform:translateY(185px);opacity:.2} 70%,99%{transform:translateY(185px);opacity:0}}
+ @keyframes pulse{0%,100%{opacity:.55} 50%{opacity:1}}
+ @media(prefers-reduced-motion:reduce){.rise,.sweep,.pulse{animation:none;opacity:1}.sweep{display:none}}
+ </style><rect x="0.5" y="0.5" width="759" height="454" rx="13" fill="#0b1522" stroke="#243c53" /><rect x="508" y="392" width="220" height="46" rx="8" fill="#b74239" stroke="#dc8479" /><g transform="translate(584,403) scale(1)"><rect x="2.5" y="5.2" width="19" height="13.6" rx="2" fill="none" stroke="#ffffff" stroke-width="1.9"/><path d="m3.4 6.3 8.6 6.8 8.6-6.8" fill="none" stroke="#ffffff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></g><text x="615" y="421" font-size="15" fill="#ffffff" font-weight="700" text-anchor="start" font-family="Arial, Helvetica, sans-serif">Email</text></svg>
