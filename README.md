@@ -15,11 +15,11 @@
 </p>
 
 <p align="center">
-<a href="https://github.com/SymbianDevAhmed"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-live-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/stats-live-light.svg"><img alt="GitHub profile snapshot 2026-12-25: 420 contributions in last year, 54 public repositories, 10 followers" src="profile/cards/stats-live-dark.svg" width="100%"></picture></a>
+<a href="https://github.com/SymbianDevAhmed"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/stats-live-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/stats-live-light.svg"><img alt="GitHub profile snapshot 2026-12-26: 420 contributions in last year, 54 public repositories, 10 followers" src="profile/cards/stats-live-dark.svg" width="100%"></picture></a>
 </p>
 
 <p align="center">
-<a href="https://github.com/SymbianDevAhmed"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/activity-live-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/activity-live-light.svg"><img alt="GitHub contribution calendar snapshot 2026-12-25 — 420 contributions in the last year" src="profile/cards/activity-live-dark.svg" width="100%"></picture></a>
+<a href="https://github.com/SymbianDevAhmed"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/activity-live-dark.svg"><source media="(prefers-color-scheme: light)" srcset="profile/cards/activity-live-light.svg"><img alt="GitHub contribution calendar snapshot 2026-12-26 — 420 contributions in the last year" src="profile/cards/activity-live-dark.svg" width="100%"></picture></a>
 </p>
 
 <p align="center">
